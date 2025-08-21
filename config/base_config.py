@@ -78,6 +78,16 @@ class TrainingConfig:
     weight_decay: float = 1e-4
     gradient_clip: float = 1.0
 
+    log_interval:int = 10  # 每10个batch记录一次
+    val_interval:int = 5  # 每5个epoch验证一次
+    sample_interval:int = 10  # 每10个epoch生成样本
+    checkpoint_interval: int = 5  # 每5个epoch保存检查点
+
+    # Wasserstein控制参数
+    wasserstein_patience: int = 10  # Wasserstein距离多少个epoch不改善就早停
+    wasserstein_threshold: float = 0.1  # Wasserstein距离阈值
+    adaptive_sampling: bool = True  # 是否启用自适应采样
+
     # 优化器
     optimizer: str = 'adamw'
     adam_betas: tuple = (0.9, 0.999)
@@ -104,6 +114,7 @@ class TrainingConfig:
 @dataclass
 class ExperimentConfig:
     """实验配置"""
+    experiment_name: str = "base_config_experiment"
     name: str = 'base_experiment'
     seed: int = 42
     device: str = 'cuda'
