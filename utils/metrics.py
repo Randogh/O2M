@@ -4,7 +4,7 @@ import torch
 from scipy.stats import wasserstein_distance
 from skimage.metrics import structural_similarity as ssim
 from skimage.metrics import peak_signal_noise_ratio as psnr
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 
 
 class MetricCalculator:

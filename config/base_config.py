@@ -8,8 +8,8 @@ import yaml
 @dataclass
 class DataConfig:
     """数据配置"""
-    oracle_dir: str = 'oracle'
-    songti_dir: str = 'songti'
+    oracle_dir: str = 'data\\oracle'
+    songti_dir: str = 'data\\songti'
     image_size: int = 64
     batch_size: int = 8
     num_workers: int = 4
@@ -26,6 +26,7 @@ class ModelConfig:
     out_channels: int = 1
     base_channels: int = 64
     channel_multipliers: List[int] = field(default_factory=lambda: [1, 2, 4, 8])
+    channel_mult = [1, 2, 4, 8]  # 每个分辨率级别的通道倍数
     num_res_blocks: int = 2
     attention_levels: List[int] = field(default_factory=lambda: [2, 3])
     num_heads: int = 4

@@ -9,6 +9,14 @@ from torch.utils.data import DataLoader
 import sys
 import os
 
+# 添加项目根目录到Python路径
+# 获取当前脚本的目录
+script_dir = os.path.dirname(os.path.abspath(__file__))
+# 获取项目根目录（scripts的父目录）
+project_root = os.path.dirname(script_dir)
+# 添加到Python路径
+sys.path.insert(0, project_root)
+
 from config.base_config import ExperimentConfig
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -34,7 +42,7 @@ def set_seed(seed):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Train Oracle to Songti Model')
+    parser = argparse.ArgumentParser(description='Train oracle to Songti Model')
     parser.add_argument('--config', type=str, default='base',
                         help='Config name or path')
     parser.add_argument('--resume', type=str, default=None,
